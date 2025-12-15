@@ -1,7 +1,6 @@
 import src.scores_analysis as sa
 from student_scores import scores
-
-# print("Scores data loaded from student_scores.py", scores)
+from src.visualization import plot_score_distribution, plot_student_averages
 
 
 def main():    # Calculate subject means
@@ -20,6 +19,12 @@ def main():    # Calculate subject means
     outliers = sa.detect_outliers(scores)
     print("Outliers Detected:\n", outliers)
 
+    # Visualizations
+    # score subject
+    subject_names = ["Math", "Science", "English", "History", "Art", "Physical Education"]
+   
+    plot_score_distribution(scores, subject_names)
+    plot_student_averages(averages)
 
 if __name__ == "__main__":
     main()
